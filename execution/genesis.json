@@ -15,13 +15,14 @@
 		"londonBlock": 0,
 		"arrowGlacierBlock": 0,
 		"grayGlacierBlock": 0,
-		"shanghaiTime": 1715779438,
-		"cancunTime": 1717396846,
+		"shanghaiTime": 1755247039,
+		"cancunTime": 1756864447,
+		"pragueTime": 1757431231,
 		"terminalTotalDifficulty": 0,
-		"terminalTotalDifficultyPassed": true
+		"depositContractAddress": "0x0000000000000000000000000000000000000000"
 	},
 	"nonce": "0x0",
-	"timestamp": "0x6644b76e",
+	"timestamp": "0x689ef1bf",
 	"extraData": "0x0000000000000000000000000000000000000000000000000000000000000000123463a4b065722e99115d6c222f267d9cabb5240000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
 	"gasLimit": "0x1c9c380",
 	"difficulty": "0x1",

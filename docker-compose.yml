@@ -4,6 +4,7 @@ services:
   # a deterministic set of 64 validators.
   create-beacon-chain-genesis:
     image: "gcr.io/prysmaticlabs/prysm/cmd/prysmctl"
+    platform: linux/amd64 
     command:
       - testnet
       - generate-genesis
@@ -22,13 +23,15 @@ services:
   # (geth has a `removedb` option, but it asks for a keyboard confirmation, so we use this instead)
   geth-remove-db:
     image: "alpine:3.19.0"
+    platform: linux/amd64 
     command: rm -rf /execution/geth
     volumes:
       - ./execution:/execution
 
   # Sets up the genesis configuration for the go-ethereum client from a JSON file.
   geth-genesis:
-    image: "ethereum/client-go:latest"
+    image: "ethereum/client-go:release-1.14"
+    platform: linux/amd64 
     command: --datadir=/execution init /execution/genesis.json
     volumes:
       - ./execution:/execution
@@ -45,6 +48,7 @@ services:
   # proposed via the validators attached to the beacon node.
   beacon-chain:
     image: "gcr.io/prysmaticlabs/prysm/beacon-chain:v4.1.1"
+    platform: linux/amd64 
     command:
       - --datadir=/consensus/beacondata
       # No peers to sync with in this testnet, so setting to 0
@@ -83,7 +87,8 @@ services:
   # Runs the go-ethereum execution client with the specified, unlocked account and necessary
   # APIs to allow for proof-of-stake consensus via Prysm.
   geth:
-    image: "ethereum/client-go:latest"
+    image: "ethereum/client-go:release-1.14"
+    platform: linux/amd64 
     command:
       - --http
       - --http.api=eth,net,web3
@@ -120,6 +125,7 @@ services:
   # The validator keys present in the beacon chain genesis state generated a few steps above.
   validator:
     image: "gcr.io/prysmaticlabs/prysm/validator:v4.1.1"
+    platform: linux/amd64 
     command:
       - --beacon-rpc-provider=beacon-chain:4000
       - --datadir=/consensus/validatordata
